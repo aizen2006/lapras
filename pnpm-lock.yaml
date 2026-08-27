@@ -30,7 +30,7 @@ importers:
         specifier: ^5.2.1
         version: 5.2.1(supports-color@7.2.0)
       multer:
-        specifier: ^2.0.2
+        specifier: ^2.2.0
         version: 2.2.0
       sarvamai:
         specifier: ^1.1.9
@@ -46,7 +46,7 @@ importers:
         specifier: ^5.0.6
         version: 5.0.6
       '@types/multer':
-        specifier: ^2.0.0
+        specifier: ^2.2.0
         version: 2.2.0
       '@types/node':
         specifier: ^26.4.0
