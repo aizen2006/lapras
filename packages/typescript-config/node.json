@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "Node Service",
+  "_comment": "For Node services and Node-only libraries (apps/backend, packages/agents). Emits real JS, so it sets outDir/rootDir per-package.",
+  "extends": "./base.json",
+  "compilerOptions": {
+    /* engines.node is >=24, so ES2023 is fully supported at runtime. */
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
+
+    /* NodeNext + "type": "module" means .js extensions on relative imports are
+       required and enforced. verbatimModuleSyntax keeps emit predictable by
+       forcing `import type` to be written explicitly. */
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "verbatimModuleSyntax": true,
+    "noUncheckedSideEffectImports": true,
+
+    /* Optional properties stay genuinely optional: `{a?: string}` will not
+       accept an explicit `undefined`. Valuable for request/config objects. */
+    "exactOptionalPropertyTypes": true
+  }
+}

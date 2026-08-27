@@ -25,7 +25,7 @@ app.post("/",uploads.single("audio"),async(req,res)=>{
         })
     } catch (error) {
         console.error("Error:", error);
-        res.status(500).json({
+        return res.status(500).json({
             message:"Internal Server Error: Failed to transcribe the text",
             status:"failed"
         });

@@ -2,10 +2,10 @@ import express from 'express';
 import  cors from "cors";
 import { app as chat } from './routes/chat.routes.js';
 import { app as voice } from './routes/voice.routes.js';
-
+import 'dotenv/config';
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT ?? 3000;
 
 
 // setup later add security headers also
@@ -13,15 +13,16 @@ app.use(cors())
 app.use(express.json())
 
 //unprotected routes
-app.get("/health",(req,res) => {
+app.get("/health",(_,res) => {
     return res.status(200).json({
         message:"This server is healthy"
     });
 });
 
 //protected routes ( will add auth middleware)
+
 app.use("/chat",chat);
-app.use("voice",voice);
+app.use("/voice",voice);
 
 
 

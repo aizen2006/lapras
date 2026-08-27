@@ -1,4 +1,5 @@
 import { SarvamAIClient } from "sarvamai";
+import 'dotenv/config';
 
 if(!process.env.SARVAM_API_KEY){
     throw new Error("Sarvam Api key not found");
